@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="description" content="Conhece pessoas, faz amizades e encontra uma ligação verdadeira.">
+  <title>Chat Vai Dar Namoro Real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">♡</span><span>Chat Vai Dar <b>Namoro Real</b></span></a>
+    <div class="top-actions"><span id="connection" class="connection">A ligar…</span><button id="logout" class="btn btn-light hidden">Sair</button></div>
+  </header>
+  <main>
+    <section id="auth-view" class="auth-layout">
+      <div class="hero">
+        <div class="eyebrow">CONEXÕES SEM FRONTEIRAS</div>
+        <h1>Uma conversa pode mudar <em>tudo.</em></h1>
+        <p>Conhece pessoas de vários países, partilha interesses e deixa as boas ligações acontecerem.</p>
+        <div class="hero-points"><span>🌍 Comunidade internacional</span><span>💬 Conversas privadas</span><span>🔒 Mais privacidade e respeito</span></div>
+        <div class="hero-note">Plataforma exclusiva para maiores de 18 anos.</div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-heading"><span class="mini-heart">♡</span><h2>Entra na conversa</h2><p>Cria a tua conta ou inicia sessão.</p></div>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="teuemail@exemplo.com">
+        <label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+        <button id="login" class="btn btn-primary full">Iniciar sessão</button>
+        <button id="signup" class="btn btn-outline full">Criar conta</button>
+        <div class="or"><span>ou</span></div>
+        <button id="google" class="btn btn-google full"><span class="google-g">G</span> Continuar com Google</button>
+        <button id="forgot" class="text-button">Esqueci-me da palavra-passe</button>
+        <p id="auth-message" class="message" role="status"></p>
+        <p class="legal">Ao continuar, confirmas que tens 18 anos ou mais e aceitas usar a plataforma com respeito.</p>
+      </div>
+    </section>
+
+    <section id="profile-view" class="profile-layout hidden">
+      <div class="section-intro"><div class="eyebrow">O TEU PERFIL</div><h1>Vamos conhecer-te.</h1><p>Preenche os dados para encontrares pessoas compatíveis.</p></div>
+      <form id="profile-form" class="profile-card">
+        <div class="form-grid">
+          <div class="field"><label for="display-name">Como queres ser chamado?</label><input id="display-name" maxlength="40" required placeholder="O teu nome"></div>
+          <div class="field"><label for="birth-date">Data de nascimento (18+)</label><input id="birth-date" type="date" required></div>
+          <div class="field"><label for="country">País</label><select id="country" required></select></div>
+          <div class="field"><label for="language">Idioma principal</label><select id="language"><option value="pt">Português</option><option value="en">Inglês</option><option value="fr">Francês</option><option value="es">Espanhol</option><option value="other">Outro</option></select></div>
+          <div class="field"><label for="languages">Outros idiomas (separados por vírgulas)</label><input id="languages" placeholder="Português, Inglês, Francês"></div>
+          <div class="field"><label for="gender">Género (opcional)</label><select id="gender"><option value="">Prefiro não indicar</option><option value="woman">Mulher</option><option value="man">Homem</option><option value="non_binary">Não-binário</option><option value="other">Outro</option></select></div>
+          <div class="field"><label for="looking-for">O que procuras?</label><select id="looking-for"><option value="both">Amizade e namoro</option><option value="friendship">Amizade</option><option value="dating">Namoro</option></select></div>
+          <div class="field"><label for="interests">Interesses (separados por vírgulas)</label><input id="interests" placeholder="Música, viagens, cinema"></div>
+          <div class="field field-wide"><label for="bio">Fala um pouco sobre ti</label><textarea id="bio" maxlength="1000" rows="4" placeholder="O que gostas de fazer? O que valorizas numa ligação?"></textarea></div>
+          <div class="field field-wide"><label for="avatar">Fotografia de perfil (opcional)</label><input id="avatar" type="file" accept="image/jpeg,image/png,image/webp"><small>Usa uma fotografia tua, respeitosa e adequada à comunidade.</small></div>
+        </div>
+        <p id="profile-message" class="message" role="status"></p><button class="btn btn-primary full" type="submit">Guardar perfil e continuar</button>
+      </form>
+    </section>
+
+    <section id="app-view" class="app-layout hidden">
+      <aside class="sidebar">
+        <div class="side-user"><div id="my-avatar" class="avatar avatar-small">♡</div><div><b id="my-name">O teu perfil</b><small id="my-country">—</small></div></div>
+        <button class="nav-item active" data-tab="discover">✨ Descobrir pessoas</button>
+        <button class="nav-item" data-tab="matches">💜 Gostos e matches</button>
+        <button class="nav-item" data-tab="messages">💬 Mensagens</button>
+        <div class="sidebar-tip">Sê autêntico. Respeita os outros. Nunca partilhes dados financeiros ou códigos pessoais.</div>
+      </aside>
+      <div class="main-panel">
+        <section id="discover-panel" class="tab-panel">
+          <div class="panel-heading"><div><div class="eyebrow">NOVAS LIGAÇÕES</div><h1>Descobre pessoas</h1><p>Encontra alguém com quem gostes de conversar.</p></div></div>
+          <div class="filters">
+            <select id="filter-country"><option value="">Todos os países</option></select>
+            <select id="filter-language"><option value="">Todos os idiomas</option><option value="pt">Português</option><option value="en">Inglês</option><option value="fr">Francês</option><option value="es">Espanhol</option></select>
+            <select id="filter-intent"><option value="">Todos os objetivos</option><option value="friendship">Amizade</option><option value="dating">Namoro</option></select>
+            <button id="apply-filters" class="btn btn-outline">Filtrar</button>
+          </div>
+          <div id="people-grid" class="people-grid"><div class="empty">A procurar pessoas…</div></div>
+        </section>
+        <section id="matches-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">INTERESSE MÚTUO</div><h1>Os teus matches</h1><p>Quando o interesse é dos dois, a conversa pode começar.</p></div><div id="matches-list" class="matches-list"></div></section>
+        <section id="messages-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">CONVERSAS PRIVADAS</div><h1>Mensagens</h1></div><div class="chat-layout"><div id="conversation-list" class="conversation-list"></div><div class="chat-box"><div id="chat-title" class="chat-title">Escolhe uma conversa</div><div id="chat-messages" class="chat-messages"><div class="empty">As tuas conversas aparecem aqui.</div></div><form id="message-form" class="message-form"><input id="message-input" maxlength="5000" placeholder="Escreve uma mensagem…" autocomplete="off" disabled><button class="btn btn-primary" disabled>Enviar</button></form></div></div></section>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Chat Vai Dar Namoro Real · Comunidade 18+</footer>
+</body>
+</html>
