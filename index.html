@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
   <script defer src="./app.js?v=15305ae"></script>
 </head>
 <body>
@@ -29,7 +31,9 @@
       </div>
       <div class="auth-card">
         <div class="auth-heading"><span class="mini-heart">♡</span><h2>Entra na conversa</h2><p>Cria a tua conta ou inicia sessão.</p></div>
-        <label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="teuemail@exemplo.com">
+        <div class="auth-methods"><button id="use-email" class="auth-method active" type="button">Email</button><button id="use-phone" class="auth-method" type="button">Telemóvel</button></div>
+        <div id="email-field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="teuemail@exemplo.com"></div>
+        <div id="phone-field" class="hidden"><label for="phone">Número de telemóvel</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Número de telemóvel"><small class="field-hint">Escolhe o país para usar o indicativo internacional correto.</small></div>
         <label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres">
         <button id="login" class="btn btn-primary full">Iniciar sessão</button>
         <button id="signup" class="btn btn-outline full">Criar conta</button>
