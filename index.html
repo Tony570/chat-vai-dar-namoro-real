@@ -68,12 +68,19 @@
     <section id="app-view" class="app-layout hidden">
       <aside class="sidebar">
         <div class="side-user"><div id="my-avatar" class="avatar avatar-small">♡</div><div><b id="my-name">O teu perfil</b><small id="my-country">—</small></div></div>
-        <button class="nav-item active" data-tab="discover">✨ Descobrir pessoas</button>
-        <button class="nav-item" data-tab="matches">💜 Gostos e matches</button>
+        <button class="nav-item active" data-tab="home">⌂ Início</button>
+        <button class="nav-item" data-tab="publish">＋ Publicar</button>
+        <button class="nav-item" data-tab="discover">✨ Descobrir</button>
+        <button class="nav-item" data-tab="liked">♥ Quem gostou de ti</button>
+        <button class="nav-item" data-tab="matches">💜 Matches</button>
         <button class="nav-item" data-tab="messages">💬 Mensagens</button>
+        <button class="nav-item" data-tab="notifications">🔔 Notificações <span id="notification-count" class="count-badge hidden"></span></button>
+        <button class="nav-item" data-tab="profile">♡ O meu perfil</button>
         <div class="sidebar-tip">Sê autêntico. Respeita os outros. Nunca partilhes dados financeiros ou códigos pessoais.</div>
       </aside>
       <div class="main-panel">
+        <section id="home-panel" class="tab-panel"><div class="panel-heading"><div class="eyebrow">A TUA COMUNIDADE</div><h1>Início</h1><p>Vê as novidades e aproxima-te de pessoas especiais.</p></div><div id="posts-feed" class="posts-feed"><div class="empty">A carregar publicações…</div></div></section>
+        <section id="publish-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">PARTILHA MOMENTOS</div><h1>Criar publicação</h1><p>Conta à comunidade o que estás a viver.</p></div><form id="publish-form" class="publish-card"><textarea id="post-body" rows="5" maxlength="2000" placeholder="O que gostarias de partilhar?"></textarea><label for="post-image">Adicionar fotografia (opcional)</label><input id="post-image" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WEBP · máximo 8 MB</small><p id="publish-message" class="message"></p><button class="btn btn-primary full" type="submit">Publicar agora</button></form></section>
         <section id="discover-panel" class="tab-panel">
           <div class="panel-heading"><div><div class="eyebrow">NOVAS LIGAÇÕES</div><h1>Descobre pessoas</h1><p>Encontra alguém com quem gostes de conversar.</p></div></div>
           <div class="filters">
@@ -84,6 +91,9 @@
           </div>
           <div id="people-grid" class="people-grid"><div class="empty">A procurar pessoas…</div></div>
         </section>
+        <section id="liked-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">INTERESSE EM TI</div><h1>Quem gostou de ti</h1><p>Estas pessoas demonstraram interesse no teu perfil.</p></div><div id="liked-list" class="social-list"></div></section>
+        <section id="notifications-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">ATIVIDADE</div><h1>Notificações</h1><p>Segue tudo o que acontece no teu perfil.</p></div><div id="notifications-list" class="social-list"></div></section>
+        <section id="profile-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">A TUA PRESENÇA</div><h1>O meu perfil</h1><p>As tuas ligações e o estado da tua relação.</p></div><div class="profile-stats"><div><b id="profile-followers">0</b><small>Seguidores</small></div><div><b id="profile-following">0</b><small>A seguir</small></div><div><b id="profile-likes">0</b><small>Curtidas</small></div><div><b id="relationship-status">Solteiro(a)</b><small>Estado amoroso</small></div></div><h3>Pedidos para assumir relação</h3><div id="relationship-inbox" class="social-list"></div><button class="btn btn-outline" id="end-relationship" type="button">Terminar relação</button></section>
         <section id="matches-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">INTERESSE MÚTUO</div><h1>Os teus matches</h1><p>Quando o interesse é dos dois, a conversa pode começar.</p></div><div id="matches-list" class="matches-list"></div></section>
         <section id="messages-panel" class="tab-panel hidden"><div class="panel-heading"><div class="eyebrow">CONVERSAS PRIVADAS</div><h1>Mensagens</h1></div><div class="chat-layout"><div id="conversation-list" class="conversation-list"></div><div class="chat-box"><div id="chat-title" class="chat-title">Escolhe uma conversa</div><div id="chat-messages" class="chat-messages"><div class="empty">As tuas conversas aparecem aqui.</div></div><form id="message-form" class="message-form"><input id="message-input" maxlength="5000" placeholder="Escreve uma mensagem…" autocomplete="off" disabled><button class="btn btn-primary" disabled>Enviar</button></form></div></div></section>
       </div>
